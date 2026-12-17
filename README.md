@@ -1,22 +1,15 @@
-# Kindle2PDF Web
+# Kindle2PDF Web 2.0
 
-Versione web/PWA per GitHub Pages, progettata per Safari su iPhone.
+Versione web/PWA per GitHub Pages.
 
-## Pubblicazione su GitHub Pages
-1. Estrai questo archivio.
-2. Carica **il contenuto** della cartella nella root del repository `Kindle2PDF-iOS` (non la cartella contenitore).
-3. Sovrascrivi/aggiungi `index.html`, `app.js`, `style.css`, `manifest.webmanifest`, `icon.svg` e `sw.js`.
-4. In GitHub: Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
-5. Apri `https://wolfmind-lab.github.io/Kindle2PDF-iOS/` in Safari.
+## Aggiornamento
+Carica tutti i file di questo archivio nella root del repository `Kindle2PDF-iOS`, sostituendo quelli omonimi, poi esegui il commit su `main`.
 
-## Installazione su iPhone
-Apri il sito in Safari → Condividi → Aggiungi alla schermata Home.
+## Capacità
+- Diagnostica informativa dei formati AZW, AZW3, KFX e MOBI.
+- Conversione PDF locale di EPUB, TXT e HTML.
+- PDF già esistente può essere scaricato nuovamente.
+- Impostazioni A4/A5/Letter e dimensione carattere.
 
-## Formati in questa versione
-- EPUB: estrae i capitoli XHTML e il testo; immagini, layout avanzato e stili complessi non sono conservati in modo fedele.
-- TXT, HTML: conversione del testo in PDF.
-- AZW, AZW3, KFX, MOBI: riconosciuti e segnalati ma non convertiti.
-- DRM: nessuna rimozione, estrazione di chiavi o aggiramento delle protezioni.
-
-## Note
-La libreria JSZip e jsPDF viene caricata da CDN, quindi la conversione richiede una connessione internet al primo caricamento. I file selezionati restano nel browser e non vengono caricati su un server.
+## Limiti
+La web app non accede alla libreria interna dell'app Kindle né scarica contenuti da Amazon. L'estensione non prova che un ebook sia DRM-free. La conversione di file Kindle non è implementata. Non rimuove DRM né estrae chiavi.
