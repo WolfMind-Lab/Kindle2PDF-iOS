@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#635bff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kindle2PDF">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Kindle2PDF</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-icon">K</div>
+      <div class="brand-copy"><div class="eyebrow">EBOOK CONVERTER</div><h1>Kindle2PDF</h1></div>
+      <span class="version">WEB 1.0</span>
+    </header>
+
+    <section class="intro">
+      <h2>I tuoi ebook,<br><span>in PDF.</span></h2>
+      <p>Importa un documento, analizza il formato e converti i file compatibili direttamente sul dispositivo.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><span class="step">01</span><div><h3>Seleziona un documento</h3><p>EPUB, TXT, HTML, AZW, AZW3, KFX o MOBI</p></div></div>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <div class="upload-icon">↑</div>
+        <strong>Tocca per scegliere un file</strong>
+        <span>oppure trascinalo qui</span>
+        <small>I file vengono elaborati nel browser</small>
+      </label>
+      <input id="fileInput" type="file" accept=".epub,.txt,.html,.htm,.azw,.azw3,.kfx,.mobi" hidden>
+      <div id="fileInfo" class="file-info hidden"></div>
+    </section>
+
+    <section id="analysis" class="panel hidden">
+      <div class="section-title"><span class="step">02</span><div><h3>Analisi del documento</h3><p>Riconoscimento formato e compatibilità</p></div></div>
+      <div id="analysisRows" class="analysis-rows"></div>
+      <div id="drmNotice" class="notice"></div>
+    </section>
+
+    <section class="panel options">
+      <div class="section-title"><span class="step">03</span><div><h3>Impostazioni PDF</h3><p>Personalizza il documento finale</p></div></div>
+      <label class="field-label" for="pageSize">Formato pagina</label>
+      <select id="pageSize"><option value="a4">A4</option><option value="a5">A5</option><option value="letter">Letter</option></select>
+      <label class="field-label" for="fontSize">Dimensione testo</label>
+      <select id="fontSize"><option value="10">Piccola</option><option value="11" selected>Normale</option><option value="13">Grande</option><option value="15">Molto grande</option></select>
+      <label class="check"><input type="checkbox" id="includeTitle" checked> Inserisci il nome del libro come titolo</label>
+    </section>
+
+    <button id="convertBtn" class="primary" disabled><span>⇩</span> Converti in PDF</button>
+    <div id="status" class="status" aria-live="polite">Seleziona un documento per iniziare.</div>
+    <section id="result" class="result hidden">
+      <div class="success-mark">✓</div><div><strong>PDF pronto!</strong><p id="resultName"></p></div>
+      <button id="downloadBtn" class="download">Scarica PDF</button>
+    </section>
+
+    <footer>
+      <div>🔒 <strong>Privacy locale</strong></div>
+      <p>I documenti vengono elaborati nel browser e non sono inviati a un server.</p>
+      <p class="fine">Kindle2PDF non rimuove DRM, non estrae chiavi e non aggira protezioni. I formati Kindle protetti non possono essere convertiti da questa applicazione.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
